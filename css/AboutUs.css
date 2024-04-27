@@ -1,0 +1,141 @@
+/* Định dạng thanh điều hướng */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    padding: 10px;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Hiệu ứng đổ bóng */
+}
+
+.navbar .menu-btn {
+    font-size: 24px; /* Kích thước nút menu */
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer; /* Biểu tượng trỏ chuột */
+}
+
+.navbar-title {
+    flex-grow: 1;
+    text-align: center;
+    font-size: 24px; /* Kích thước tiêu đề */
+}
+.navbar-logo {
+    width: 100px;
+}
+.menu-bar {
+    display: flex; /* Cấu trúc flexbox */
+    align-items: center; /* Đảm bảo nút menu và logo cùng hàng */
+}
+
+/* Định dạng thanh bên (Sidebar) */
+.sidebar {
+    height: 100%;
+    width: 250px; /* Chiều rộng của sidebar */
+    position: fixed;
+    top: 0;
+    left: -250px; /* Ẩn bên ngoài màn hình */
+    background-color: #333; /* Màu nền */
+    overflow-x: hidden;
+    transition: 0.5s; /* Hiệu ứng chuyển tiếp */
+    padding-top: 60px;
+}
+
+.sidebar a {
+    padding: 10px 15px;
+    text-decoration: none;
+    font-size: 18px;
+    color: white;
+    display: block; /* Hiển thị thành khối */
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: #575757; /* Màu khi di chuột qua */
+}
+
+.sidebar .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+}
+
+/* Khi thanh bên mở */
+.sidebar.show {
+    transform: translateX(250px); /* Dịch chuyển sang phải */
+}
+
+/* Định dạng nội dung chính */
+.main-content {
+    padding: 20px;
+    text-align: left; /* Văn bản căn trái */
+    margin-bottom: 60px; /* Đảm bảo khoảng cách với chân trang */
+}
+
+h1 {
+    font-size: 2em;
+    color: #333; /* Màu tiêu đề */
+}
+
+.team {
+    display: flex;
+    justify-content: space-around; /* Dàn đều các phần tử */
+    margin-top: 20px;
+}
+
+.team-member {
+    text-align: center; /* Căn giữa các phần tử trong khối */
+}
+
+.team-member img {
+    border-radius: 50%; /* Avatar hình tròn */
+    height: 100px;
+}
+
+.team-member h3 {
+    margin: 10px 0;
+}
+
+.team-member p {
+    color: #555; /* Màu phụ cho văn bản */
+}
+
+ul {
+    list-style-type: disc; /* Kiểu danh sách */
+}
+
+ul li {
+    margin-bottom: 10px; /* Khoảng cách giữa các phần tử trong danh sách */
+}
+
+/* Định dạng chân trang (Footer) */
+.footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.3); /* Hiệu ứng đổ bóng */
+    bottom: 0;
+    width: 100%;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px; /* Khoảng cách phía trên các liên kết */
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: white;
+    margin: 0 15px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #ccc; /* Màu khi di chuột qua */
+}

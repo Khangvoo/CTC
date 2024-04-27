@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>About Us</title>
+    <link rel="stylesheet" href="./css/AboutUs.css"> <!-- Liên kết đến file CSS -->
+</head>
+
+<body>
+    <!-- Thanh điều hướng -->
+    <div class="navbar">
+        <div class="menu-bar"> <!-- Chứa nút menu và logo -->
+            <button class="menu-btn" onclick="toggleSidebar()">&#9776;</button> <!-- Nút menu -->
+            <img src="../public/img/Remove-bg.ai_1714193866659.png" alt="Logo" class="navbar-logo" /> <!-- Thêm logo -->
+        </div>
+        <span class="navbar-title">Về Chúng Tôi</span>
+        <div class="navbar-avatar">
+            <img src="https://via.placeholder.com/40" alt="Avatar" class="avatar" onclick="toggleDropdown()" />
+            <div class="dropdown-menu" id="dropdownMenu">
+                <a href="logout.html">Logout</a> <!-- Liên kết Logout -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Thanh bên (Sidebar) -->
+    <div class="sidebar" id="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleSidebar()">&times;</a> <!-- Nút đóng -->
+        <a href="http://127.0.0.1:5500/html/index.html">Trang chủ</a>
+        <a href="http://127.0.0.1:5500/html/categories.html">Thể loại</a>
+        <a href="http://127.0.0.1:5500/html/AboutUs.html">Về chúng tôi</a>
+    </div>
+
+    <!-- Nội dung chính -->
+    <div class="main-content">
+        <h1>Về Chúng Tôi</h1>
+        <p>Chúng tôi là một nhóm các nhà phát triển phần mềm, tập trung vào việc tạo ra các trò chơi thú vị và mang tính
+            giáo dục.</p>
+
+        <!-- Thông tin về đội ngũ -->
+        <h2>Đội ngũ của chúng tôi</h2>
+        <div class="team">
+            <div class="team-member">
+                <img src="https://via.placeholder.com/100" alt="Team Member 1">
+                <h3>Nguyễn Văn A</h3>
+                <p>Nhà phát triển chính</p>
+            </div>
+            <div class="team-member">
+                <img src="https://via.placeholder.com/100" alt="Team Member 2">
+                <h3>Trần Thị B</h3>
+                <p>Nhà thiết kế đồ họa</p>
+            </div>
+            <div class="team-member">
+                <img src="https://via.placeholder.com/100" alt="Team Member 3">
+                <h3>Phạm Văn C</h3>
+                <p>Chuyên gia kiểm thử</p>
+            </div>
+        </div>
+
+        <!-- Sứ mệnh và tầm nhìn -->
+        <h2>Sứ mệnh và Tầm nhìn</h2>
+        <p>Sứ mệnh của chúng tôi là mang đến những trải nghiệm giải trí độc đáo và giáo dục thông qua các trò chơi.
+            Chúng tôi luôn nỗ lực phát triển những sản phẩm sáng tạo, đồng thời đặt giá trị con người lên hàng đầu.</p>
+
+        <!-- Thông tin liên hệ -->
+        <h2>Liên hệ với chúng tôi</h2>
+        <ul>
+            <li>Email: support@example.com</li>
+            <li>Điện thoại: 123-456-7890</li>
+            <li>Địa chỉ: 123 Phố ABC, Quận XYZ, TP. HCM</li>
+        </ul>
+    </div>
+
+    <!-- Chân trang (Footer) -->
+    <footer class="footer">
+        <p>&copy; 2024 Trò Chơi Đoán Số. Tất cả các quyền được bảo hộ.</p>
+        <div class="footer-links">
+            <a href="terms.html">Điều khoản sử dụng</a>
+            <a href="privacy.html">Chính sách bảo mật</a>
+            <a href="contact.html">Liên hệ</a>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("show"); // Bật/tắt hiển thị sidebar
+        }
+    </script>
+</body>
+
+</html>

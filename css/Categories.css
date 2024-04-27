@@ -1,0 +1,144 @@
+/* Định dạng thanh điều hướng */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    padding: 10px;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    /* Đổ bóng */
+}
+
+.navbar .menu-btn {
+    font-size: 24px;
+    /* Kích thước nút menu */
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    /* Biểu tượng trỏ chuột */
+}
+
+.navbar-logo {
+    width: 100px;
+}
+
+.menu-bar {
+    display: flex;
+    /* Cấu trúc flexbox */
+    align-items: center;
+    /* Đảm bảo nút menu và logo cùng hàng */
+}
+
+/* Thanh bên (Sidebar) */
+.sidebar {
+    height: 100%;
+    width: 250px;
+    position: fixed;
+    top: 0;
+    left: -250px;
+    /* Ẩn bên ngoài màn hình */
+    background-color: #333;
+    /* Màu nền */
+    overflow-x: hidden;
+    transition: 0.5s;
+    /* Hiệu ứng chuyển tiếp */
+    padding-top: 60px;
+}
+
+.sidebar a {
+    padding: 10px 15px;
+    text-decoration: none;
+    font-size: 18px;
+    color: white;
+    display: block;
+    /* Hiển thị thành khối */
+    transition: 0.3s;
+}
+
+.sidebar .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+}
+
+.sidebar.show {
+    transform: translateX(250px);
+    /* Dịch chuyển sang phải */
+}
+
+/* Nội dung chính */
+.content {
+    padding: 20px;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    /* Canh giữa các mục */
+    gap: 20px;
+}
+
+.category {
+    background-color: #f1f1f1;
+    /* Màu nền */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Đổ bóng */
+    text-align: center;
+    /* Căn giữa nội dung */
+    width: 200px;
+    height: 100px;
+}
+
+.category h2 {
+    margin-bottom: 10px;
+}
+
+.category button {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    /* Hiệu ứng hover */
+}
+
+.category button:hover {
+    background-color: #555;
+}
+
+/* Phần Xếp Hạng nằm ngang */
+.ranking {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f1f1f1;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 50px;
+}
+
+.ranking-details {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 10px;
+    /* Khoảng cách giữa các phần tử */
+
+}
+
+.ranking-details p {
+    margin: 0;
+    /* Loại bỏ margin mặc định */
+    margin-right: 80px;
+    margin-left: 80px;
+    font-size: large;
+    color: black;
+}

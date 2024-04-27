@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Trò Chơi Đoán Số</title>
+    <link rel="stylesheet" href="./css/Game.css"> <!-- Liên kết đến file CSS -->
+</head>
+
+<body>
+    <!-- Thanh taskbar -->
+    <div class="navbar">
+        <div class="menu-bar"> <!-- Chứa nút menu và logo -->
+            <button class="menu-btn" onclick="toggleSidebar()">&#9776;</button> <!-- Nút menu -->
+            <img src="../public/img/Remove-bg.ai_1714193866659.png" alt="Logo" class="navbar-logo" /> <!-- Thêm logo -->
+        </div> 
+        <span class="navbar-title">Trò Chơi Đoán Số</span>
+        <div class="navbar-avatar">
+            <img src="https://via.placeholder.com/40" alt="Avatar" class="avatar" onclick="toggleDropdown()" />
+            <div class="dropdown-menu" id="dropdownMenu">
+                <a href="logout.html">Logout</a> <!-- Liên kết Logout -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Thanh điều hướng (Sidebar) -->
+    <div class="sidebar" id="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleSidebar()">&times;</a> <!-- Nút đóng -->
+        <a href="http://127.0.0.1:5500/html/index.html">Trang chủ</a>
+        <a href="http://127.0.0.1:5500/html/categories.html">Thể loại</a>
+        <a href="http://127.0.0.1:5500/html/AboutUs.html">Về chúng tôi</a>
+    </div>
+
+    <!-- Nội dung trò chơi đoán số -->
+    <div class="content">
+        <h1>Trò Chơi Đoán Số</h1>
+        <p>Nhập số lượng số muốn chơi (4 hoặc 5):</p>
+        <input type="number" id="number-count" min="4" max="5" />
+        <button onclick="startGame()">Bắt Đầu</button>
+
+        <div id="game-area" style="display: none;">
+            <p>Nhập các số cách nhau bởi dấu phẩy:</p>
+            <input type="text" id="guess-input" />
+            <button onclick="submitGuess()">Gửi Đoán</button>
+
+            <div id="result-area" class="result"></div>
+            <div id="history-area" class="history"></div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("show"); // Bật/tắt hiển thị sidebar
+        }
+
+        // Các chức năng khác của trò chơi
+        let randomNumbers = [];
+        let attempts = [];
+        let correctNumbers = 0;
+        let correctPositions = 0;
+
+        function generateUniqueRandomNumbers(count) {
+            let numbers = [];
+            while (numbers.length < count) {
+                let randNum = Math.floor(Math.random() * 9) + 1;
+                if (!numbers.includes(randNum)) {
+                    numbers.push(randNum);
+                }
+            }
+            return numbers;
+        }
+
+        function startGame() {
+            const count = parseInt(document.getElementById("number-count").value);
+            if (isNaN(count) || count < 4 || count > 5) {
+                alert("Vui lòng nhập số lượng hợp lệ (4 hoặc 5).");
+                return;
+            }
+            randomNumbers = generateUniqueRandomNumbers(count);
+            document.getElementById("game-area").style.display = "block";
+            document.getElementById("result-area").innerHTML = "";
+            attempts = [];
+            document.getElementById("history-area").innerHTML = ""; // Xóa lịch sử cũ khi bắt đầu trò chơi mới
+        }
+
+        function submitGuess() {
+            const guess = document.getElementById("guess-input").value;
+            const guessedNumbers = guess.split(",").map(num => parseInt(num.trim()));
+
+            if (guessedNumbers.length !== randomNumbers.length) {
+                alert("Vui lòng nhập đúng số lượng số.");
+                return;
+            }
+
+            correctNumbers = 0;
+            correctPositions = 0;
+
+            guessedNumbers.forEach((num, index) => {
+                if (randomNumbers.includes(num)) {
+                    correctNumbers++;
+                    if (randomNumbers[index] === num) {
+                        correctPositions++;
+                    }
+                }
+            });
+
+            const result = `Đúng ${correctNumbers} số, ${correctPositions} vị trí.`;
+            const historyEntry = guessedNumbers.join(", ") + ` => ${result}`;
+
+            document.getElementById("result-area").innerHTML = `<span class="correct-number">${result}</span>`;
+            document.getElementById("history-area").innerHTML += `<div class="history-entry">${historyEntry}</div>`;
+
+            if (correctNumbers === randomNumbers.length && correctPositions === randomNumbers.length) {
+                document.getElementById("result-area").innerHTML = `<span class="congrats">Chúc mừng! Bạn đã đoán đúng tất cả các số!</span>`;
+            }
+        }
+    </script>
+</body>
+
+</html>

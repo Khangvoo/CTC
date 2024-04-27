@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign-in</title>
+    <link rel="stylesheet" href="./css/signin.css">
+    <script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-app.js"></script>
+    <!-- include only the Firebase features as you need -->
+    <script src="https://www.gstatic.com/firebasejs/9.9.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.9.0/firebase-auth.js"></script>
+    
+    <script>
+        //key
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+            apiKey: "AIzaSyBvHkpH-K-o3L8L65uCwt9KEnlIjiggDHs",
+            authDomain: "crack-the-code-46384.firebaseapp.com",
+            projectId: "crack-the-code-46384",
+            storageBucket: "crack-the-code-46384.appspot.com",
+            messagingSenderId: "149667176016",
+            appId: "1:149667176016:web:33a6ba3ef9bef4de19fb55",
+            measurementId: "G-N8WEEEB3C2"
+        };
+        //initialize firebase
+        firebase.initializeApp(firebaseConfig);
+        //
+        const auth = firebase.auth();
+        const db = firebase.database();
+
+    </script>
+
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h2>Sign-in</h2>
+        </div>
+        <!-- Sign-in Form -->
+        <form id="login-form">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <input type="submit" value="SUBMIT" class="submit" id="submit">
+        </form>
+        <div>or sign in with:</div>
+        <!-- Social Login Options -->
+        <div class="login-options">
+            <div class="login-option">
+                <i class="fab fa-google" aria-label="Sign in with Google" id="signupGG"></i>
+            </div>
+            <div class="login-option">
+                <i class="fab fa-facebook" aria-label="Sign in with Facebook" id="signupFB"></i>
+            </div>
+        </div>
+        <!-- Footer -->
+        <div class="footer">
+            <div>Don't have account?</div>
+            <span id="signup">SignUp</span>
+        </div>
+
+    </div>
+    <!-- Font Awesome Script -->
+    <script src="https://kit.fontawesome.com/bb6a28d65b.js" crossorigin="anonymous"></script>
+    <script type="module" src="./scripts/signin.js"></script>
+    <script type="module" src="./scripts/config.js"></script>
+    <script type="module" src="./scripts/fb.js"></script>
+    <script type="module" src="./scripts/gg.js"></script>
+    
+</body>
+
+</html>

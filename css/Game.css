@@ -1,0 +1,128 @@
+/* Định dạng thanh điều hướng */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    padding: 10px;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Hiệu ứng đổ bóng */
+}
+
+.navbar .menu-btn {
+    font-size: 24px; /* Kích thước nút menu */
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer; /* Biểu tượng trỏ chuột */
+}
+
+.navbar-title {
+    flex-grow: 1;
+    text-align: center;
+    font-size: 24px;
+}
+
+.navbar-links {
+    display: flex;
+}
+
+.navbar-links a {
+    color: white;
+    text-decoration: none; /* Loại bỏ gạch chân */
+    margin: 0 10px; /* Khoảng cách giữa các liên kết */
+}
+
+.navbar-links a:hover {
+    color: #ccc; /* Màu khi di chuột qua */
+}
+.navbar-logo {
+    width: 100px;
+}
+.menu-bar {
+    display: flex; /* Cấu trúc flexbox */
+    align-items: center; /* Đảm bảo nút menu và logo cùng hàng */
+}
+
+/* Định dạng thanh bên (Sidebar) */
+.sidebar {
+    height: 100%;
+    width: 250px; /* Chiều rộng của sidebar */
+    position: fixed;
+    top: 0;
+    left: -250px; /* Ẩn bên ngoài màn hình */
+    background-color: #333; /* Màu nền */
+    overflow-x: hidden;
+    transition: 0.5s; /* Hiệu ứng chuyển tiếp */
+    padding-top: 60px; /* Khoảng cách từ trên cùng */
+}
+
+.sidebar a {
+    padding: 10px 15px;
+    text-decoration: none;
+    font-size: 18px;
+    color: white;
+    display: block; /* Hiển thị thành khối */
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: #575757; /* Màu khi di chuột qua */
+}
+
+.sidebar .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+}
+
+/* Khi sidebar mở */
+.sidebar.show {
+    transform: translateX(250px); /* Dịch chuyển sang phải */
+}
+
+/* Nội dung trò chơi */
+.content {
+    padding: 20px;
+    text-align: center;
+    font-family: Arial, sans-serif; /* Font chữ */
+}
+
+/* Hiệu ứng trò chơi */
+.result {
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.correct-position {
+    color: green; /* Màu cho vị trí đúng */
+}
+
+.correct-number {
+    color: orange; /* Màu cho số đúng */
+}
+
+.congrats {
+    color: blue;
+    font-size: 1.5em;
+}
+
+/* Lịch sử dự đoán */
+.history {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.history-entry {
+    margin: 5px 0;
+    border: 1px solid #ddd;
+    padding: 5px;
+    background-color: #f9f9f9; /* Màu nền */
+    transition: background-color 0.3s;
+}
+
+.history-entry:hover {
+    background-color: #e0e0e0; /* Màu khi di chuột qua */
+}

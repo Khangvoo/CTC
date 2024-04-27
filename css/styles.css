@@ -1,0 +1,163 @@
+/* Reset CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: 'Press Start 2P', cursive;
+    /* Thay đổi font chữ thành một font phù hợp với trò chơi */
+    background-color: #000;
+    /* Màu nền đen */
+    color: #fff;
+    /* Màu chữ trắng */
+}
+
+/* Header */
+.header {
+    background-color: #333;
+    color: #fff;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.header .menu-bar {
+    display: flex;
+    align-items: center;
+}
+
+.navbar {
+    background-color: #333;
+    /* Màu nền thanh điều hướng */
+    color: #fff;
+    /* Màu chữ thanh điều hướng */
+    display: flex;
+    /* Bật tính năng flexbox */
+    justify-content: space-between;
+    /* Canh chỉnh các phần tử hai bên */
+    align-items: center;
+    /* Canh chỉnh các phần tử theo chiều dọc */
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    /* Hiệu ứng đổ bóng */
+}
+.navbar .menu-btn {
+    font-size: 24px; /* Kích thước nút menu */
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer; /* Biểu tượng trỏ chuột */
+}
+.menu-btn{
+    margin-right: 20px;
+}
+.menu-bar,
+.navbar-title,
+.navbar-avatar {
+    display: flex;
+    /* Bật tính năng flexbox cho các phần tử trong navbar */
+    align-items: center;
+    /* Canh chỉnh các phần tử theo chiều dọc */
+}
+
+.header .navbar-title {
+    flex-grow: 1;
+    text-align: center;
+    font-size: 24px;
+}
+
+.header .navbar-links ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+
+.header .navbar-links ul li {
+    margin: 0 10px;
+}
+
+.header .navbar-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.header .navbar-links a:hover {
+    color: #ccc;
+}
+
+.header .navbar-logo {
+    width: 100px;
+}
+
+.header .navbar-avatar {
+    position: relative;
+}
+
+/* Sidebar */
+.sidebar {
+    height: 100%;
+    width: 250px;
+    position: fixed;
+    top: 0;
+    left: -250px;
+    background-color: #333;
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+}
+
+.sidebar a {
+    padding: 10px 15px;
+    text-decoration: none;
+    font-size: 18px;
+    color: white;
+    display: block;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: #575757;
+}
+
+.sidebar .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+}
+
+/* When the sidebar is shown */
+.sidebar.show {
+    transform: translateX(250px);
+}
+
+/* Main content */
+.main-content {
+    padding: 20px;
+    text-align: center;
+}
+.main-content p{
+    margin-bottom: 100px;
+}
+
+.start-button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 100px;
+    width: 200px;
+    height: 200px;
+}
+
+.start-button:hover {
+    background-color: #218838;
+}
+h1{
+    margin-bottom: 20px;
+}

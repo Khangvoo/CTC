@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Trang Chủ</title>
+    <link rel="stylesheet" href="./css/styles.css"> <!-- Liên kết đến file CSS -->
+</head>
+
+<body onload="askUserName()">
+    <header class="header">
+        <!-- Thanh điều hướng -->
+        <div class="navbar">
+            <div class="menu-bar"> <!-- Chứa nút menu và logo -->
+                <button class="menu-btn" onclick="toggleSidebar()">&#9776;</button> <!-- Nút menu -->
+                <img src="../public/img/Remove-bg.ai_1714193866659.png" alt="Logo" class="navbar-logo" />
+                <!-- Thêm logo trò chơi -->
+            </div>
+            <span class="navbar-title">Trò Chơi Đoán Số</span>
+            <div class="navbar-avatar">
+                <img src="https://via.placeholder.com/40" alt="Avatar" class="avatar" onclick="toggleDropdown()" />
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="logout.html">Logout</a> <!-- Liên kết Logout -->
+                </div>
+                <!-- <span id="user-name"></span> Vị trí hiển thị tên người dùng -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Thanh bên (Sidebar) -->
+    <div class="sidebar" id="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleSidebar()">&times;</a> <!-- Nút đóng -->
+        <a href="https://crack-the-code-46384.web.app/">Trang chủ</a>
+        <a href="http://127.0.0.1:5500/public/Categories.html">Thể loại</a>
+        <a href="http://127.0.0.1:5500/public/AboutUs.html">Về chúng tôi</a> <!-- Thêm các mục khác -->
+    </div>
+
+    <!-- Nội dung chính -->
+    <div class="main-content">
+        <h1>Chào mừng đến với Trò Chơi Đoán Số</h1>
+        <p>Nhấn bắt đầu để nhận thử thách nào</p>
+        <button class="start-button" onclick="window.location.href='https://xxxx-a0f47.web.app/'">Bắt
+            đầu</button> <!-- Nút bắt đầu -->
+    </div>
+
+    <footer class="footer">
+        <!-- Footer content goes here -->
+    </footer>
+
+    <script src="./scripts/script.js"></script>
+</body>
+
+</html>

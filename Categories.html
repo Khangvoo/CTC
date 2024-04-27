@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Thể Loại Trò Chơi</title>
+    <link rel="stylesheet" href="./css/Categories.css"> <!-- Liên kết đến file CSS -->
+</head>
+
+<body>
+    <!-- Thanh điều hướng -->
+    <div class="navbar">
+        <div class="menu-bar"> <!-- Chứa nút menu và logo -->
+            <button class="menu-btn" onclick="toggleSidebar()">&#9776;</button> <!-- Nút menu -->
+            <img src="../public/img/Remove-bg.ai_1714193866659.png" alt="Logo" class="navbar-logo" /> <!-- Thêm logo -->
+        </div>
+        <span class="navbar-title">Thế Giới Game</span>
+        <div class="navbar-avatar">
+            <img src="https://via.placeholder.com/40" alt="Avatar" class="avatar" onclick="toggleDropdown()" />
+            <div class="dropdown-menu" id="dropdownMenu">
+                <a href="logout.html">Logout</a> <!-- Liên kết Logout -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Thanh bên (Sidebar) -->
+    <div class="sidebar" id="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleSidebar()">&times;</a> <!-- Nút đóng -->
+        <a href="http://127.0.0.1:5500/html/index.html">Trang chủ</a>
+        <a href="http://127.0.0.1:5500/html/categories.html">Thể loại</a>
+        <a href="http://127.0.0.1:5500/html/AboutUs.html">Về chúng tôi</a>
+    </div>
+
+    <!-- Nội dung chính -->
+    <div class="content">
+        <h1>Chọn Thể Loại Trò Chơi</h1>
+        <!-- Phần Xếp Hạng nằm ngang -->
+        <div class="ranking">
+            <div class="ranking-details">
+                <p><strong>Xếp Hạng</strong></p>
+                <p><strong>Mùa giải:</strong> 2023</p>
+                <p><strong>Cấp bậc:</strong> Vàng</p>
+                <p><strong>Thời gian kết thúc:</strong> 31/12/2023</p>
+            </div>
+        </div>
+        <div class="categories">
+            <div class="category">
+                <h2>Đấu Máy</h2>
+                <button onclick="startGame('computer')">Chơi</button>
+            </div>
+            <div class="category">
+                <h2>Đối Kháng</h2>
+                <button onclick="startGame('human')">Chơi</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("show"); // Bật/tắt hiển thị sidebar
+        }
+
+        function toggleDropdown() {
+            const dropdownMenu = document.getElementById("dropdownMenu");
+            dropdownMenu.classList.toggle("show"); // Bật/tắt menu dropdown
+        }
+
+        function startGame(mode) {
+            if (mode === 'computer') {
+                // Chuyển hướng tới trang trò chơi với chế độ đấu máy
+                window.location.href = "http://127.0.0.1:5500/public/ComputerVs.html";
+            } else if (mode === 'human') {
+                // Chuyển hướng tới trang trò chơi với chế độ đối kháng
+                window.location.href = "http://127.0.0.1:5500/public/ComputerVs.html";
+            }
+        }
+    </script>
+</body>
+
+</html>
